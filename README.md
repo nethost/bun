@@ -1,17 +1,24 @@
 # Bun Container
 
-A production-ready, multi-architecture Docker image for [Bun](https://bun.sh), built from scratch on top of [Debian Bookworm Slim](https://hub.docker.com/_/debian) (or `nethost/debian:12`), with secure signature verification and user namespace hardening.
+The tags `1.4` and `1.4.5` point to the same Linux amd64 and arm64 image. It runs the official Bun 1.4.5 binary on `nethost/debian:13-slim` and includes the Debian build toolchain and system CA certificates.
 
-> **Maintainer:** <hi@billgo.me>
+The default user is `root` (UID 0). Global package executables install into `/usr/local/bin`.
 
----
+Tini starts the entrypoint in `/home/bun/app`. Pass a script or Bun flags directly, or specify an executable such as `sh`. The image includes `bunx` and a `node` fallback that runs Bun.
 
-## Features
+```sh
+docker run --rm nethost/bun:1.4 --version
+docker run --rm nethost/bun:1.4 -e 'console.log(Bun.version)'
+```
 
-- 🏗 **Multi-stage build:** Downloads and verifies the Bun binary from GitHub Releases using GPG and SHA256.
-- 🔒 **Minimal & secure:** No extra packages, runs as non-root user by default.
-- 🐧 **Based on Debian Bookworm Slim:** (or optionally `nethost/debian:12`) for a familiar runtime environment.
-- 🤝 **Symlinks included:** `/usr/local/bin/bun`, `/usr/local/bin/bunx`, `/usr/local/bun-node-fallback-bin/node` for Node.js compatibility.
-- 📦 **Supports global install:** `bun install -g` works out of the box.
-- 🔁 **Custom entrypoint:** Use `docker-entrypoint.sh` to control launch behavior.
-- ✅ **ARM64 & AMD64:** Architecture detection and correct Bun binary download.
+## Build
+
+Run `./debian-1.4/build.sh` to build the image for amd64 and arm64. Use `--print` to inspect the platforms and version tags. Publishing to the configured registries requires an explicit `--push`.
+
+For a patch update, change the Bun version in the Dockerfile and Bake file together and update the official Bun index digest. The build checks the installed executable against the requested version.
+
+To check a locally loaded image, run the smoke test from the repository root. For arm64 use `arm64` as the expected JavaScript architecture.
+
+```sh
+docker run --rm -i --platform linux/amd64 nethost/bun:1.4.5 sh -s -- 1.4.5 x64 < tests/smoke.sh
+```
