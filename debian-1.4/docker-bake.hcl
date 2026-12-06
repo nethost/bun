@@ -20,5 +20,6 @@ target "default" {
   tags = flatten([for repo in REPOSITORIES : [
     "${repo}:${BUN_VERSION}",
     "${repo}:${regex("^[0-9]+[.][0-9]+", BUN_VERSION)}",
+    "${repo}:${regex("^[0-9]+[.][0-9]+", BUN_VERSION)}-slim",
   ]])
 }

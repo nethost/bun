@@ -1,6 +1,6 @@
 # Bun Container
 
-The tags `1.4` and `1.4.5` point to the same Linux amd64 and arm64 image. It runs the official Bun 1.4.5 binary on `nethost/debian:13-slim` and includes the Debian build toolchain and system CA certificates.
+The tags `1.4`, `1.4.5`, and `1.4-slim` point to the same Linux amd64 and arm64 image. It runs the official Bun 1.4.5 binary on `nethost/debian:13-slim` and includes the Debian build toolchain and system CA certificates. Use `1.4-slim` for development and native dependency builds.
 
 The default user is `root` (UID 0). Global package executables install into `/usr/local/bin`.
 
@@ -9,6 +9,7 @@ Tini starts the entrypoint in `/home/bun/app`. Pass a script or Bun flags direct
 ```sh
 docker run --rm nethost/bun:1.4 --version
 docker run --rm nethost/bun:1.4 -e 'console.log(Bun.version)'
+docker run --rm -it -v "$PWD:/home/bun/app" -w /home/bun/app nethost/bun:1.4-slim bash
 ```
 
 ## Build
