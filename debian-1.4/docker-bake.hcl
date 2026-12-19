@@ -20,6 +20,11 @@ target "common" {
   dockerfile = "Dockerfile"
   platforms  = ["linux/amd64", "linux/arm64"]
   args       = { BUN_VERSION = BUN_VERSION }
+  # The Aliyun registry rejects attestation manifests in an image index.
+  attest = [
+    "type=provenance,disabled=true",
+    "type=sbom,disabled=true",
+  ]
 }
 
 target "slim" {
